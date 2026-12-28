@@ -1,0 +1,39 @@
+
+name: QWE Project CI
+
+# WHEN should the workflow run?
+on:
+  pull_request:
+    branches:
+      - main
+
+  push:
+    branches:
+      - main
+
+# WHAT should GitHub do?
+jobs:
+  quality-check:
+    # WHERE should the job run?
+    runs-on: ubuntu-latest
+
+    steps:
+      # STEP 1: Get the project code
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # STEP 2: Install Node.js 26
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      # STEP 3: Install frontend, backend
+      # and shared dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # STEP 4: Check code quality
+      - name: Run ESLint
+        run: npm run lint
